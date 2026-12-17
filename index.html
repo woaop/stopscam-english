@@ -1,0 +1,2454 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StopScam English | Проверь, прежде чем нажать</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg-page: #0b1120;
+      --bg-surface: #111827;
+      --bg-card: #162033;
+      --bg-elevated: #1e293b;
+      --border-subtle: rgba(148, 163, 184, 0.24);
+      --border-strong: rgba(148, 163, 184, 0.45);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --accent-cyan: #38bdf8;
+      --accent-cyan-bg: rgba(56, 189, 248, 0.14);
+      --accent-green: #10b981;
+      --accent-green-bg: rgba(16, 185, 129, 0.15);
+      --accent-red: #f43f5e;
+      --accent-red-bg: rgba(244, 63, 94, 0.15);
+      --accent-amber: #f59e0b;
+      --accent-amber-bg: rgba(245, 158, 11, 0.16);
+      --accent-violet: #a78bfa;
+      --accent-violet-bg: rgba(167, 139, 250, 0.16);
+      --header-bg: rgba(11, 17, 32, 0.88);
+      --shadow-card: 0 12px 30px rgba(2, 6, 23, 0.38);
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: ui-monospace, "Cascadia Code", Consolas, "Courier New", monospace;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --icon-check: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'><polyline points='20 6 9 17 4 12'></polyline></svg>");
+    }
+
+    html[data-theme="light"] {
+      color-scheme: light;
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-elevated: #f1f5f9;
+      --border-subtle: rgba(15, 23, 42, 0.16);
+      --border-strong: rgba(15, 23, 42, 0.32);
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --accent-cyan: #0284c7;
+      --accent-cyan-bg: rgba(2, 132, 199, 0.12);
+      --accent-green: #047857;
+      --accent-green-bg: rgba(4, 120, 87, 0.12);
+      --accent-red: #be123c;
+      --accent-red-bg: rgba(190, 18, 60, 0.11);
+      --accent-amber: #b45309;
+      --accent-amber-bg: rgba(180, 83, 9, 0.12);
+      --accent-violet: #6d28d9;
+      --accent-violet-bg: rgba(109, 40, 217, 0.12);
+      --header-bg: rgba(248, 250, 252, 0.92);
+      --shadow-card: 0 8px 24px rgba(15, 23, 42, 0.08);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.6;
+      color: var(--text-primary);
+      background-color: var(--bg-page);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    :where(a, button, input, [tabindex]):focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .visually-hidden:where(:not(:focus-within, :active)) {
+      position: absolute !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+      width: 1px !important;
+      height: 1px !important;
+      margin: -1px !important;
+      padding: 0 !important;
+      border: 0 !important;
+      white-space: nowrap !important;
+    }
+
+    .skip-link:focus-visible {
+      position: fixed;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 200;
+      padding: 0.75rem 1.1rem;
+      border-radius: var(--radius-sm);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border: 2px solid var(--accent-cyan);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .container {
+      width: min(1140px, 100% - 2rem);
+      margin-inline: auto;
+    }
+
+    /* Header & Responsive Navbar */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-block-size: 68px;
+    }
+
+    .header-inner > * {
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    .site-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      color: var(--text-primary);
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 1.08rem;
+      letter-spacing: -0.01em;
+    }
+
+    .logo-mark {
+      display: inline-grid;
+      place-items: center;
+      inline-size: 34px;
+      block-size: 34px;
+      border-radius: 10px;
+      background: var(--accent-cyan-bg);
+      border: 1px solid var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .header-controls {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-btn,
+    .menu-button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      min-block-size: 42px;
+      min-inline-size: 42px;
+      padding: 0.5rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .icon-btn:hover,
+    .menu-button:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-elevated);
+    }
+
+    .site-header .menu-button {
+      anchor-name: --menu-button;
+    }
+
+    .site-menu {
+      list-style: none;
+      margin: 0;
+      padding: 0.5rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      box-shadow: var(--shadow-card);
+      position: fixed;
+      inset: auto;
+      inset-block-start: 4.75rem;
+      inset-block-start: anchor(--menu-button bottom);
+      inset-inline-end: 1rem;
+      inline-size: min(82dvw, 20rem);
+      max-inline-size: calc(100dvw - 2rem);
+      block-size: fit-content;
+      max-block-size: calc(100dvh - 6rem);
+      margin-block-start: 0.5rem;
+      overflow: auto;
+    }
+
+    @supports not selector(:popover-open) {
+      [popover]:not(.\:popover-open) {
+        display: none;
+      }
+    }
+
+    [popover]:is(:popover-open, .\:popover-open) {
+      display: grid;
+      gap: 0.25rem;
+    }
+
+    .site-menu.fallback-open {
+      display: grid;
+      gap: 0.25rem;
+      z-index: 150;
+    }
+
+    .site-menu a {
+      display: flex;
+      align-items: center;
+      min-block-size: 42px;
+      padding: 0.5rem 0.85rem;
+      border-radius: 8px;
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.94rem;
+      border: 1px solid transparent;
+    }
+
+    .site-menu a:hover {
+      color: var(--text-primary);
+      background: var(--bg-elevated);
+    }
+
+    .site-menu a[aria-current="location"] {
+      color: var(--accent-cyan);
+      background: var(--accent-cyan-bg);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .site-header.is-wide .menu-button {
+      display: none;
+    }
+
+    .site-header.is-wide .site-menu {
+      position: static;
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      inline-size: auto;
+      max-inline-size: none;
+      block-size: auto;
+      max-block-size: none;
+      overflow: visible;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+
+    .site-header.is-wide .site-menu::backdrop {
+      display: none;
+    }
+
+    .site-header.is-measuring * {
+      transition: none !important;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding-block: clamp(2.8rem, 6vw, 4.8rem) clamp(2.2rem, 5vw, 3.6rem);
+      background-image:
+        radial-gradient(circle at 18% 12%, rgba(56, 189, 248, 0.14), transparent 44%),
+        radial-gradient(circle at 86% 24%, rgba(16, 185, 129, 0.1), transparent 40%),
+        linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.38rem 0.85rem;
+      border-radius: 999px;
+      background: var(--accent-cyan-bg);
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      color: var(--accent-cyan);
+      font-family: var(--font-mono);
+      font-size: 0.84rem;
+      font-weight: 700;
+      margin-bottom: 1.1rem;
+    }
+
+    .hero h1 {
+      margin: 0 0 0.45rem;
+      font-size: clamp(2.1rem, 5vw, 3.4rem);
+      line-height: 1.12;
+      letter-spacing: -0.025em;
+    }
+
+    .hero-subtitle {
+      margin: 0 0 1rem;
+      font-size: clamp(1.15rem, 2.5vw, 1.55rem);
+      font-weight: 700;
+      color: var(--accent-cyan);
+    }
+
+    .hero-desc {
+      max-width: 66ch;
+      margin: 0 0 1.65rem;
+      color: var(--text-secondary);
+      font-size: 1.04rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.85rem;
+      margin-bottom: 2.3rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      min-block-size: 46px;
+      padding: 0.65rem 1.25rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-family: inherit;
+      font-size: 0.96rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--accent-cyan);
+      color: #082f49;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.08);
+    }
+
+    .btn-secondary {
+      background: var(--bg-card);
+      color: var(--text-primary);
+      border-color: var(--border-strong);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-cyan);
+      background: var(--bg-elevated);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 1rem;
+    }
+
+    .stat-card {
+      padding: 1.15rem 1.2rem;
+      border-radius: var(--radius-md);
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-card);
+    }
+
+    .stat-value {
+      font-family: var(--font-mono);
+      font-size: 1.9rem;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--accent-cyan);
+      margin-bottom: 0.35rem;
+    }
+
+    .stat-label {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      line-height: 1.45;
+    }
+
+    /* Sections */
+    .section {
+      padding-block: clamp(2.6rem, 5.5vw, 4.2rem);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 1.85rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--accent-cyan);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-header h2 {
+      margin: 0 0 0.5rem;
+      font-size: clamp(1.5rem, 3vw, 2.05rem);
+      line-height: 1.22;
+    }
+
+    .section-header p {
+      margin: 0;
+      max-width: 72ch;
+      color: var(--text-secondary);
+    }
+
+    .subsection-title {
+      margin: 2.2rem 0 1rem;
+      font-size: 1.24rem;
+      font-weight: 700;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    /* Motion reveals (compositor only, opt-in under reduced-motion: no-preference) */
+    @media (prefers-reduced-motion: no-preference) {
+      .reveal {
+        opacity: 0;
+        transform: translateY(14px);
+        transition: opacity 0.45s ease-out, transform 0.45s ease-out;
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .btn,
+      .icon-btn,
+      .chip,
+      .quiz-option {
+        transition: transform 0.16s ease, background-color 0.16s ease, border-color 0.16s ease;
+      }
+
+      .btn:active,
+      .quiz-option:active {
+        transform: scale(0.985);
+      }
+    }
+
+    /* Section 1: Research Charts */
+    .survey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(305px, 1fr));
+      gap: 1.1rem;
+    }
+
+    .survey-card {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .survey-card-wide {
+      grid-column: 1 / -1;
+    }
+
+    .survey-q {
+      margin: 0;
+      font-size: 1.02rem;
+      font-weight: 700;
+      line-height: 1.38;
+    }
+
+    .survey-meta {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      margin-top: 0.2rem;
+    }
+
+    .donut-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.15rem;
+    }
+
+    .donut-svg {
+      inline-size: 146px;
+      block-size: 146px;
+      flex-shrink: 0;
+    }
+
+    .donut-segment {
+      cursor: pointer;
+      transition: opacity 0.2s ease, stroke-width 0.2s ease;
+    }
+
+    .donut-segment.is-dimmed {
+      opacity: 0.35;
+    }
+
+    .donut-center-num {
+      fill: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 18px;
+      font-weight: 800;
+      text-anchor: middle;
+    }
+
+    .donut-center-sub {
+      fill: var(--text-secondary);
+      font-size: 9px;
+      text-anchor: middle;
+    }
+
+    .legend-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      flex: 1;
+      min-inline-size: 180px;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .legend-btn {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.55rem;
+      padding: 0.42rem 0.55rem;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .legend-btn:hover,
+    .legend-btn.is-active {
+      background: var(--bg-elevated);
+      border-color: var(--border-strong);
+    }
+
+    .legend-dot {
+      inline-size: 11px;
+      block-size: 11px;
+      border-radius: 3px;
+      margin-top: 0.32rem;
+      flex-shrink: 0;
+    }
+
+    .legend-val {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      margin-left: auto;
+      padding-left: 0.5rem;
+      white-space: nowrap;
+    }
+
+    /* Horizontal Bar Charts */
+    .bar-chart {
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .bar-row-btn {
+      width: 100%;
+      display: grid;
+      gap: 0.38rem;
+      padding: 0.55rem 0.7rem;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .bar-row-btn:hover,
+    .bar-row-btn[aria-pressed="true"] {
+      border-color: var(--accent-cyan);
+      background: var(--accent-cyan-bg);
+    }
+
+    .bar-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 0.75rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .bar-row-stat {
+      font-family: var(--font-mono);
+      font-weight: 700;
+      white-space: nowrap;
+      color: var(--accent-cyan);
+    }
+
+    .bar-track {
+      block-size: 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.2);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      block-size: 100%;
+      border-radius: 999px;
+    }
+
+    .callout {
+      margin-top: 1.25rem;
+      padding: 1.1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: var(--accent-cyan-bg);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: var(--text-primary);
+    }
+
+    .callout strong {
+      color: var(--accent-cyan);
+    }
+
+    /* Filter Chips & Table */
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-block: 1rem;
+    }
+
+    .chip {
+      min-block-size: 38px;
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      border-color: var(--accent-cyan);
+      color: var(--text-primary);
+    }
+
+    .chip[aria-pressed="true"] {
+      background: var(--accent-cyan-bg);
+      border-color: var(--accent-cyan);
+      color: var(--accent-cyan);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+      box-shadow: var(--shadow-card);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-inline-size: 640px;
+      font-size: 0.93rem;
+    }
+
+    caption {
+      padding: 0.85rem 1rem;
+      text-align: left;
+      font-weight: 700;
+      color: var(--text-secondary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    th,
+    td {
+      padding: 0.78rem 0.95rem;
+      text-align: left;
+      vertical-align: top;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    thead th {
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--text-secondary);
+      background: var(--bg-elevated);
+    }
+
+    tbody tr:hover {
+      background: rgba(56, 189, 248, 0.06);
+    }
+
+    .code-snippet {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--accent-amber);
+      word-break: break-word;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.22rem 0.62rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+      border: 1px solid transparent;
+    }
+
+    .badge-game {
+      background: var(--accent-cyan-bg);
+      color: var(--accent-cyan);
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .badge-phish {
+      background: var(--accent-red-bg);
+      color: var(--accent-red);
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .badge-giveaway {
+      background: var(--accent-green-bg);
+      color: var(--accent-green);
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .badge-sub {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border-color: rgba(245, 158, 11, 0.35);
+    }
+
+    .badge-shop {
+      background: var(--accent-violet-bg);
+      color: var(--accent-violet);
+      border-color: rgba(167, 139, 250, 0.35);
+    }
+
+    /* Section 2: Dictionary & Schemes */
+    .search-box {
+      display: grid;
+      gap: 0.45rem;
+      max-inline-size: 560px;
+    }
+
+    .search-box label {
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .search-input {
+      inline-size: 100%;
+      min-block-size: 46px;
+      padding: 0.65rem 0.95rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+    }
+
+    .search-status {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      margin-top: 0.25rem;
+    }
+
+    .dict-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(285px, 1fr));
+      gap: 1rem;
+      margin-top: 1rem;
+    }
+
+    .dict-card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+
+    .dict-phrase {
+      font-family: var(--font-mono);
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--accent-cyan);
+      word-break: break-word;
+    }
+
+    .dict-trans {
+      font-weight: 700;
+      font-size: 0.96rem;
+    }
+
+    .dict-why {
+      margin: 0;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .schemes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+
+    .scheme-card h4 {
+      margin: 0 0 0.4rem;
+      font-size: 1.02rem;
+    }
+
+    .scheme-card p {
+      margin: 0;
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+    }
+
+    /* Section 3: Interactive Quiz */
+    .quiz-shell {
+      max-inline-size: 820px;
+      margin-inline: auto;
+    }
+
+    .quiz-topbar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.85rem;
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+    }
+
+    .progress-track {
+      block-size: 8px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .progress-fill {
+      block-size: 100%;
+      background: var(--accent-cyan);
+      transition: width 0.25s ease;
+    }
+
+    .mock-window {
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      overflow: hidden;
+      margin-bottom: 1.25rem;
+    }
+
+    .mock-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0.65rem 1rem;
+      background: var(--bg-elevated);
+      border-bottom: 1px solid var(--border-subtle);
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .mock-dots {
+      display: inline-flex;
+      gap: 0.35rem;
+    }
+
+    .mock-dots span {
+      inline-size: 9px;
+      block-size: 9px;
+      border-radius: 50%;
+      background: var(--border-strong);
+    }
+
+    .mock-body {
+      padding: 1.35rem 1.25rem;
+    }
+
+    .mock-en {
+      font-family: var(--font-mono);
+      font-size: clamp(1rem, 2.2vw, 1.18rem);
+      line-height: 1.5;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .mock-en mark {
+      background: var(--accent-amber-bg);
+      color: var(--accent-amber);
+      border: 1px solid var(--accent-amber);
+      border-radius: 5px;
+      padding: 0.05rem 0.28rem;
+      font-weight: 700;
+    }
+
+    .mock-note {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .quiz-actions {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+    }
+
+    .quiz-option {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-block-size: 52px;
+      padding: 0.8rem 1rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-elevated);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .quiz-option:hover:not(:disabled) {
+      border-color: var(--accent-cyan);
+    }
+
+    .quiz-option.opt-scam:hover:not(:disabled) {
+      border-color: var(--accent-red);
+      background: var(--accent-red-bg);
+    }
+
+    .quiz-option.opt-safe:hover:not(:disabled) {
+      border-color: var(--accent-green);
+      background: var(--accent-green-bg);
+    }
+
+    .quiz-option:disabled {
+      cursor: default;
+      opacity: 0.72;
+    }
+
+    .quiz-feedback {
+      margin-top: 1.15rem;
+      padding: 1.05rem 1.15rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+    }
+
+    .quiz-feedback.is-correct {
+      background: var(--accent-green-bg);
+      border-color: var(--accent-green);
+    }
+
+    .quiz-feedback.is-wrong {
+      background: var(--accent-red-bg);
+      border-color: var(--accent-red);
+    }
+
+    .quiz-feedback-title {
+      font-weight: 800;
+      margin-bottom: 0.35rem;
+    }
+
+    .quiz-next-wrap {
+      margin-top: 1rem;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .quiz-summary-list {
+      list-style: none;
+      margin: 1.15rem 0;
+      padding: 0;
+      display: grid;
+      gap: 0.6rem;
+    }
+
+    .quiz-summary-item {
+      padding: 0.75rem 0.9rem;
+      border-radius: 10px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-elevated);
+      font-size: 0.9rem;
+    }
+
+    /* Section 4: Checklist */
+    .checklist-wrap {
+      max-inline-size: 820px;
+      margin-inline: auto;
+    }
+
+    .checklist-head {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .checklist-items {
+      display: grid;
+      gap: 0.8rem;
+      margin-block: 1.15rem 1.4rem;
+    }
+
+    .check-card {
+      padding: 0.85rem 1rem;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-card);
+    }
+
+    .check-label {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.85rem;
+      min-block-size: 44px;
+      cursor: pointer;
+    }
+
+    .checkbox-custom {
+      --checkbox-size: 1.4em;
+      --checkbox-icon-size: 0.85em;
+      appearance: none;
+      flex-shrink: 0;
+      display: inline-grid;
+      place-content: center;
+      inline-size: var(--checkbox-size);
+      aspect-ratio: 1;
+      margin: 0.2rem 0 0;
+      border: 2px solid var(--accent-cyan);
+      border-radius: 6px;
+      background: var(--bg-elevated);
+      color: #082f49;
+      cursor: pointer;
+    }
+
+    .checkbox-custom::before {
+      content: "";
+      inline-size: var(--checkbox-icon-size);
+      aspect-ratio: 1;
+      background-color: currentColor;
+      mask: var(--checkbox-icon) no-repeat center / contain;
+      -webkit-mask: var(--checkbox-icon) no-repeat center / contain;
+      scale: 0;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .checkbox-custom::before {
+        transition: scale 150ms ease;
+      }
+    }
+
+    .checkbox-custom:checked {
+      --checkbox-icon: var(--icon-check);
+      background-color: var(--accent-cyan);
+    }
+
+    .checkbox-custom:checked::before {
+      scale: 1;
+    }
+
+    .checkbox-custom:focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 2px;
+    }
+
+    .check-title {
+      display: block;
+      font-weight: 700;
+      font-size: 1.02rem;
+      margin-bottom: 0.2rem;
+    }
+
+    .check-desc {
+      display: block;
+      font-size: 0.92rem;
+      color: var(--text-secondary);
+    }
+
+    .checkbox-custom:checked + .check-text .check-title {
+      color: var(--accent-green);
+    }
+
+    .checklist-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.8rem;
+    }
+
+    .copy-status {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-green);
+    }
+
+    /* Footer */
+    .site-footer {
+      padding-block: 2.2rem;
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .footer-title {
+      font-weight: 800;
+      color: var(--text-primary);
+      margin-bottom: 0.2rem;
+    }
+
+    .footer-author {
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+
+    /* Forced Colors Mode */
+    @media (forced-colors: active) {
+      .card,
+      .stat-card,
+      .check-card,
+      .table-wrap,
+      .mock-window,
+      .btn,
+      .chip,
+      .quiz-option,
+      .bar-row-btn,
+      .site-menu {
+        border: 1px solid CanvasText;
+      }
+
+      .checkbox-custom {
+        border: 2px solid CanvasText;
+        background: Canvas;
+      }
+
+      .checkbox-custom::before {
+        background-color: CanvasText;
+      }
+
+      .site-menu a[aria-current="location"] {
+        outline: 2px solid Highlight;
+      }
+    }
+
+    /* Print Styles */
+    @media print {
+      body {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      .site-header,
+      .hero,
+      #research,
+      #dictionary,
+      #quiz,
+      .checklist-actions,
+      .progress-track {
+        display: none !important;
+      }
+
+      #checklist {
+        border: 0;
+        padding: 0;
+      }
+
+      .check-card,
+      .card {
+        background: #ffffff;
+        color: #000000;
+        border: 1px solid #000000;
+        box-shadow: none;
+      }
+
+      .check-desc,
+      .site-footer {
+        color: #222222;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Перейти к основному содержанию</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner" id="header-inner">
+      <a class="site-logo" href="#top">
+        <span class="logo-mark" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </span>
+        <span>StopScam English</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul id="site-menu" class="site-menu" popover="auto">
+          <li><a href="#research">Исследование</a></li>
+          <li><a href="#dictionary">Словарь фраз</a></li>
+          <li><a href="#quiz">Тест</a></li>
+          <li><a href="#checklist">Памятка</a></li>
+        </ul>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            class="icon-btn"
+            id="theme-toggle"
+            aria-label="Переключить светлую или темную тему"
+          >
+            <span id="theme-label">Светлая тема</span>
+          </button>
+
+          <button
+            class="menu-button"
+            id="menu-button"
+            type="button"
+            popovertarget="site-menu"
+            popovertargetaction="toggle"
+            aria-controls="site-menu"
+            aria-expanded="false"
+          >
+            <span>Меню</span>
+          </button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" tabindex="-1">
+    <section class="hero" id="top">
+      <div class="container">
+        <div class="hero-badge">Школьный исследовательский проект</div>
+        <h1>StopScam English</h1>
+        <p class="hero-subtitle">Проверь, прежде чем нажать</p>
+        <p class="hero-desc">
+          Образовательный сайт помогает подросткам распознавать английские языковые уловки мошенников в онлайн-играх, социальных сетях, письмах и на сайтах. Здесь собраны результаты школьного опроса, разбор реальных примеров, словарь опасных фраз и тренажер внимательности.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#quiz" class="btn btn-primary">Пройти тест «Обман или правда?»</a>
+          <a href="#dictionary" class="btn btn-secondary">Изучить словарь фраз</a>
+        </div>
+
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-value">30</div>
+            <div class="stat-label">Учеников 8, 9 и 10 классов приняли участие в опросе</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-value">90%</div>
+            <div class="stat-label">Школьников (27 из 30) встречали подозрительные сообщения на английском</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-value">28</div>
+            <div class="stat-label">Реальных примеров интернет-обмана собрано и разобрано</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-value">57%</div>
+            <div class="stat-label">Ловушек приходится на игровой обман (32%) и фишинг (25%)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 1: Результаты школьного исследования -->
+    <section class="section" id="research">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Раздел 1</span>
+          <h2>Результаты школьного исследования</h2>
+          <p>
+            На первом этапе был проведен анонимный опрос среди 30 учащихся 8, 9 и 10 классов БОУ г. Омска «СОШ №63» (возраст 14-16 лет). На втором этапе были собраны и разобраны 28 реальных примеров обмана на английском языке. Нажимайте на секторы и полосы диаграмм, чтобы рассмотреть детали.
+          </p>
+        </div>
+
+        <h3 class="subsection-title">Анкетирование школьников (30 человек)</h3>
+        <div class="survey-grid" id="survey-grid"></div>
+
+        <div class="callout reveal">
+          <strong>Выводы по результатам опроса:</strong> 90% опрошенных (27 человек из 30) хотя бы раз сталкивались с подозрительными сообщениями на английском языке. Чаще всего обман встречается в онлайн-играх (80%) и соцсетях (60%). При этом только 20% ребят всегда переводят текст и мелкий шрифт перед нажатием, а 30% не переводят вообще. 40% школьников или их знакомых уже сталкивались с реальными случаями обмана, а еще 20% были близки к этому.
+        </div>
+
+        <h3 class="subsection-title">Анализ 28 реальных примеров обмана</h3>
+        <div class="card reveal">
+          <p style="margin-top:0; color:var(--text-secondary);">
+            Нажмите на нужную категорию на графике или выберите фильтр ниже, чтобы отсортировать таблицу из 28 примеров.
+          </p>
+          <div class="bar-chart" id="examples-chart"></div>
+        </div>
+
+        <div class="filter-row" id="examples-filters" role="group" aria-label="Фильтр примеров по типу обмана"></div>
+
+        <div class="table-wrap reveal">
+          <table>
+            <caption id="examples-caption">Все разобранные примеры обмана на английском языке (28 из 28)</caption>
+            <thead>
+              <tr>
+                <th scope="col">№ и источник</th>
+                <th scope="col">Уловка на английском</th>
+                <th scope="col">Перевод на простой язык</th>
+                <th scope="col">Тип обмана</th>
+              </tr>
+            </thead>
+            <tbody id="examples-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Раздел 2: Словарь опасных фраз и разбор схем -->
+    <section class="section" id="dictionary">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Раздел 2</span>
+          <h2>Словарь опасных фраз и разбор схем</h2>
+          <p>
+            Самые частые английские слова-приманки, фразы запугивания, выражения из мелкого шрифта и признаки подделки. Используйте поиск, чтобы быстро проверить незнакомую фразу из сообщения или письма.
+          </p>
+        </div>
+
+        <div class="card reveal">
+          <div class="search-box">
+            <label for="phrase-search">Поиск по английской фразе, переводу или объяснению</label>
+            <input
+              id="phrase-search"
+              class="search-input"
+              type="search"
+              placeholder="Например: Urgent, Free, Auto-renewal, stean..."
+            >
+            <div class="search-status" id="dict-status" aria-live="polite">Показано фраз: 26 из 26</div>
+          </div>
+
+          <div class="filter-row" id="dict-filters" role="group" aria-label="Категории опасных фраз"></div>
+        </div>
+
+        <div class="dict-grid" id="dict-grid"></div>
+
+        <h3 class="subsection-title">5 основных видов интернет-обмана на английском языке</h3>
+        <div class="schemes-grid" id="schemes-grid"></div>
+      </div>
+    </section>
+
+    <!-- Раздел 3: Интерактивный тест «Обман или правда?» -->
+    <section class="section" id="quiz">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Раздел 3</span>
+          <h2>Интерактивный тест «Обман или правда?»</h2>
+          <p>
+            Посмотрите на сообщение, ссылку или всплывающее окно на английском языке и выберите, безопасно ли нажимать на кнопку или перед вами ловушка. После каждого ответа появится разбор.
+          </p>
+        </div>
+
+        <div class="quiz-shell card reveal" id="quiz-container"></div>
+      </div>
+    </section>
+
+    <!-- Раздел 4: Памятка по безопасности в сети -->
+    <section class="section" id="checklist">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">Раздел 4</span>
+          <h2>Памятка по безопасности в сети</h2>
+          <p>
+            Короткий чек-лист из 5 простых правил, который поможет не попасться на английские уловки. Отметьте правила, которые уже применяете, скопируйте памятку на телефон или распечатайте.
+          </p>
+        </div>
+
+        <div class="checklist-wrap card reveal">
+          <div class="checklist-head">
+            <strong id="checklist-counter" aria-live="polite">Отмечено правил: 0 из 5</strong>
+            <span style="font-size: 0.88rem; color: var(--text-secondary);">Сохраняется в браузере</span>
+          </div>
+          <div class="progress-track" aria-hidden="true">
+            <div class="progress-fill" id="checklist-progress" style="width: 0%;"></div>
+          </div>
+
+          <div class="checklist-items" id="checklist-items"></div>
+
+          <div class="checklist-actions">
+            <button type="button" class="btn btn-primary" id="copy-checklist">Скопировать на телефон</button>
+            <button type="button" class="btn btn-secondary" id="print-checklist">Распечатать памятку</button>
+            <span class="copy-status" id="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-title">StopScam English («Проверь, прежде чем нажать»)</div>
+        <div>Индивидуальный проект «Английский язык как инструмент обмана в сети»</div>
+      </div>
+      <div class="footer-author">
+        Саядян Мартин Арсенович, 9 «В» класс, БОУ г. Омска «СОШ №63», 2026
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* Данные строго из проектной работы (опрос 30 учеников) */
+      const SURVEY_DATA = [
+        {
+          id: "q1",
+          type: "donut",
+          title: "1. Встречались ли вам подозрительные сообщения или ссылки на английском языке в интернете?",
+          meta: "n = 30 учеников",
+          items: [
+            { label: "Да, сталкиваюсь часто", pct: 60, count: 18, color: "#38bdf8" },
+            { label: "Иногда попадаются", pct: 30, count: 9, color: "#f59e0b" },
+            { label: "Не сталкивался(ась)", pct: 10, count: 3, color: "#f43f5e" }
+          ]
+        },
+        {
+          id: "q3",
+          type: "donut",
+          title: "3. Переводите ли вы полностью английский текст и мелкий шрифт перед тем, как нажать на кнопку или ссылку?",
+          meta: "n = 30 учеников",
+          items: [
+            { label: "Всегда проверяю и перевожу", pct: 20, count: 6, color: "#10b981" },
+            { label: "Перевожу только отдельные непонятные слова", pct: 50, count: 15, color: "#f59e0b" },
+            { label: "Не перевожу, нажимаю сразу", pct: 30, count: 9, color: "#f43f5e" }
+          ]
+        },
+        {
+          id: "q4",
+          type: "donut",
+          title: "4. Умеете ли вы отличать поддельную ссылку или письмо на английском от настоящего?",
+          meta: "n = 30 учеников",
+          items: [
+            { label: "Да, уверен(а) в своих знаниях", pct: 30, count: 9, color: "#10b981" },
+            { label: "Не всегда, иногда сомневаюсь", pct: 50, count: 15, color: "#f59e0b" },
+            { label: "Нет, плохо разбираюсь в этом", pct: 20, count: 6, color: "#f43f5e" }
+          ]
+        },
+        {
+          id: "q5",
+          type: "donut",
+          title: "5. Попадались ли вы или ваши знакомые на обман в сети из-за непонимания английского текста?",
+          meta: "n = 30 учеников",
+          items: [
+            { label: "Да, были случаи (взлом, потеря аккаунта или денег)", pct: 40, count: 12, color: "#f43f5e" },
+            { label: "Нет, но чуть не попались", pct: 20, count: 6, color: "#f59e0b" },
+            { label: "Нет, не сталкивались", pct: 40, count: 12, color: "#38bdf8" }
+          ]
+        },
+        {
+          id: "q2",
+          type: "bars",
+          wide: true,
+          title: "2. Где чаще всего вам попадаются обманные предложения на английском?",
+          meta: "Множественный выбор, % от 30 опрошенных",
+          items: [
+            { label: "Онлайн-игры и игровые чаты", pct: 80, count: 24, color: "#38bdf8" },
+            { label: "Социальные сети и мессенджеры", pct: 60, count: 18, color: "#10b981" },
+            { label: "Реклама и всплывающие окна на сайтах", pct: 50, count: 15, color: "#f59e0b" },
+            { label: "Электронная почта", pct: 20, count: 6, color: "#a78bfa" }
+          ]
+        }
+      ];
+
+      /* 5 категорий из анализа 28 реальных примеров */
+      const EXAMPLE_CATEGORIES = [
+        {
+          key: "Игровой обман",
+          chartLabel: "Игровой обман (бесплатные скины, валюта, Nitro)",
+          count: 9,
+          pct: 32,
+          color: "#38bdf8",
+          badgeClass: "badge-game"
+        },
+        {
+          key: "Фишинг",
+          chartLabel: "Фишинг (запугивание блокировкой и подмена букв в ссылках)",
+          count: 7,
+          pct: 25,
+          color: "#f43f5e",
+          badgeClass: "badge-phish"
+        },
+        {
+          key: "Фальшивый розыгрыш",
+          chartLabel: "Фальшивые розыгрыши и слова-приманки",
+          count: 5,
+          pct: 18,
+          color: "#10b981",
+          badgeClass: "badge-giveaway"
+        },
+        {
+          key: "Скрытая подписка",
+          chartLabel: "Скрытые платные подписки (мелкий шрифт и автопродление)",
+          count: 4,
+          pct: 14,
+          color: "#f59e0b",
+          badgeClass: "badge-sub"
+        },
+        {
+          key: "Поддельный магазин",
+          chartLabel: "Поддельные интернет-магазины и фейковые скидки",
+          count: 3,
+          pct: 11,
+          color: "#a78bfa",
+          badgeClass: "badge-shop"
+        }
+      ];
+
+      /* Все 28 реальных примеров обмана строго из таблицы пункта 2.2 */
+      const EXAMPLES_28 = [
+        { num: 1, source: "Чат Discord", en: "Free Nitro gift! Claim in 10 minutes", ru: "Бесплатный подарок Nitro! Забери за 10 минут", type: "Игровой обман" },
+        { num: 2, source: "Сообщение в Steam", en: "Vote for my CS team on this site", ru: "Проголосуй за мою команду на этом сайте (кража аккаунта)", type: "Игровой обман" },
+        { num: 3, source: "Комментарий YouTube", en: "Get 10000 Free Robux! Click bio link", ru: "Получи 10000 бесплатных робуксов по ссылке в профиле", type: "Игровой обман" },
+        { num: 4, source: "Чат Telegram", en: "Free Brawl Stars gems generator", ru: "Генератор бесплатных кристаллов для игры", type: "Игровой обман" },
+        { num: 5, source: "Личное сообщение Steam", en: "I accidentally reported your account, add admin", ru: "Я случайно пожаловался на твой аккаунт, напиши «админу»", type: "Игровой обман" },
+        { num: 6, source: "Фейковый сайт обмена", en: "Trade your skins with 0% fee, login via Steam", ru: "Обменяй скины без комиссии, войди через Steam", type: "Игровой обман" },
+        { num: 7, source: "Стрим на Twitch", en: "Skin drop giveaway! Enter login to claim", ru: "Раздача скинов! Введи логин, чтобы забрать", type: "Игровой обман" },
+        { num: 8, source: "Чат в Minecraft", en: "Download free VIP mod.exe now", ru: "Скачай бесплатный VIP-мод сейчас (файл с вирусом)", type: "Игровой обман" },
+        { num: 9, source: "Группа ВКонтакте / TG", en: "Free Fortnite V-Bucks, no human verification", ru: "Бесплатная игровая валюта без проверки", type: "Игровой обман" },
+        { num: 10, source: "Письмо на почту", en: "Urgent! Your account will be suspended", ru: "Срочно! Ваш аккаунт будет заблокирован", type: "Фишинг" },
+        { num: 11, source: "Сообщение в мессенджере", en: "Unusual login detected. Verify now", ru: "Замечен странный вход. Подтверди данные сейчас", type: "Фишинг" },
+        { num: 12, source: "Поддельная ссылка", en: "steancommunity.com (вместо steamcommunity)", ru: "Подмена одной буквы «m» на «n» в адресе сайта", type: "Фишинг" },
+        { num: 13, source: "Письмо «от банка»", en: "Action required immediately: confirm your card", ru: "Требуется срочное действие: подтвердите карту", type: "Фишинг" },
+        { num: 14, source: "Поддельный адрес", en: "paypa1-security.com (цифра 1 вместо l)", ru: "Замена буквы «l» на цифру «1» в ссылке", type: "Фишинг" },
+        { num: 15, source: "Письмо от «поддержки»", en: "Dear Customer, click here for get access", ru: "Безличное обращение и ошибка «for get» вместо «to get»", type: "Фишинг" },
+        { num: 16, source: "Уведомление в соцсети", en: "Copyright violation! Appeal within 24 hours", ru: "Нарушение авторских прав! Подайте жалобу за 24 часа", type: "Фишинг" },
+        { num: 17, source: "Всплывающее окно", en: "Congratulations! You are our 1,000,000th visitor!", ru: "Поздравляем! Вы наш миллионный посетитель!", type: "Фальшивый розыгрыш" },
+        { num: 18, source: "Баннер на сайте", en: "You won a new iPhone! Pay $2 for delivery", ru: "Вы выиграли телефон! Оплатите 2 доллара за доставку", type: "Фальшивый розыгрыш" },
+        { num: 19, source: "Пост в соцсети", en: "Guaranteed prize for everyone! Spin the wheel", ru: "Гарантированный приз каждому! Крути колесо", type: "Фальшивый розыгрыш" },
+        { num: 20, source: "Письмо в «Спаме»", en: "Exclusive cash reward waiting for your reply", ru: "Эксклюзивная денежная награда ждет вашего ответа", type: "Фальшивый розыгрыш" },
+        { num: 21, source: "Реклама в приложении", en: "Claim your $500 gift card before timer ends", ru: "Забери подарочную карту на 500 долларов до конца таймера", type: "Фальшивый розыгрыш" },
+        { num: 22, source: "Мобильное приложение", en: "Start Free Trial (мелко: $9.99/week auto-renewal)", ru: "Начни бесплатно (мелко: автосписание 9.99$ в неделю)", type: "Скрытая подписка" },
+        { num: 23, source: "Онлайн-тест IQ", en: "Get your result for $1 (мелко: recurring billing)", ru: "Узнай результат за 1$ (мелко: регулярное списание)", type: "Скрытая подписка" },
+        { num: 24, source: "Сайт для скачивания", en: "Try for free! Cancel anytime (нужна карта)", ru: "Попробуй бесплатно! Отмена в любое время (с привязкой карты)", type: "Скрытая подписка" },
+        { num: 25, source: "Окно согласия", en: "By clicking Continue you agree to monthly fee", ru: "Нажимая «Продолжить», вы соглашаетесь на ежемесячную оплату", type: "Скрытая подписка" },
+        { num: 26, source: "Реклама кроссовок", en: "90% OFF Today Only! Last chance to buy", ru: "Скидка 90% только сегодня! Последний шанс купить", type: "Поддельный магазин" },
+        { num: 27, source: "Сайт электроники", en: "Original AirPods $15! Limited stock left", ru: "Оригинальные наушники за 15$! Осталось мало штук", type: "Поддельный магазин" },
+        { num: 28, source: "Магазин в соцсети", en: "Clearance sale! Direct transfer only, no refund", ru: "Распродажа! Только прямой перевод, без возврата", type: "Поддельный магазин" }
+      ];
+
+      /* Словарь опасных фраз строго по главе 1 и 2 проекта */
+      const DICTIONARY_ITEMS = [
+        { en: "Urgent!", ru: "Срочно!", cat: "Срочность и страх", why: "Создает панику. Человек боится потерять аккаунт или приз, начинает спешить и не проверяет информацию." },
+        { en: "Action required immediately", ru: "Требуется немедленное действие", cat: "Срочность и страх", why: "Заставляет быстро подтвердить карту или данные, не задумываясь о подлинности письма." },
+        { en: "Within 24 hours", ru: "В течение 24 часов", cat: "Срочность и страх", why: "Ставит жесткий срок, чтобы пользователь испугался блокировки и нажал на кнопку." },
+        { en: "Last chance", ru: "Последний шанс", cat: "Срочность и страх", why: "Подталкивает скорее оплатить покупку в поддельном магазине, пока «скидка не исчезла»." },
+        { en: "Your account will be suspended", ru: "Ваш аккаунт будет заблокирован", cat: "Срочность и страх", why: "Тревожное фишинговое сообщение, которое пугает потерей профиля." },
+        { en: "Unusual login detected", ru: "Обнаружен подозрительный вход", cat: "Срочность и страх", why: "Маскируется под тревогу безопасности, чтобы выманить логин и пароль." },
+        { en: "Verify now", ru: "Подтвердить сейчас", cat: "Срочность и страх", why: "Кнопка в фишинговом сообщении, ведущая на копию настоящего сайта." },
+
+        { en: "Free / Gift / Win", ru: "Бесплатно / Подарок / Выиграй", cat: "Слова-приманки", why: "Знакомые слова сразу притягивают внимание, и люди не вчитываются в длинные предложения и мелкий шрифт." },
+        { en: "Winner / Bonus", ru: "Победитель / Бонус", cat: "Слова-приманки", why: "Обещают легкую выгоду. Из-за радости и азарта внимательность резко снижается." },
+        { en: "Exclusive offer", ru: "Эксклюзивное предложение", cat: "Слова-приманки", why: "Создает ощущение редкого предложения именно для вас, чтобы вы поторопились с переходом." },
+        { en: "Claim your free skins", ru: "Забери бесплатные скины", cat: "Слова-приманки", why: "Частая приманка в игровых чатах: ссылка ведет на фейковый вход в аккаунт или скачивание вируса." },
+        { en: "Free Nitro gift", ru: "Бесплатный подарок Nitro", cat: "Слова-приманки", why: "Популярный обман в чатах Discord для кражи аккаунта." },
+        { en: "Congratulations! You are our lucky winner!", ru: "Поздравляем! Вы наш счастливый победитель!", cat: "Слова-приманки", why: "Всплывающее окно фальшивого розыгрыша: за приз просят ввести данные карты или оплатить доставку." },
+        { en: "90% OFF Today Only!", ru: "Скидка 90% только сегодня!", cat: "Слова-приманки", why: "Уловка поддельных интернет-магазинов: после оплаты покупатель не получает товар." },
+
+        { en: "Official Support / Security Team", ru: "Официальная поддержка / Команда безопасности", cat: "Официальный стиль", why: "Создает иллюзию надежности: русскоязычные пользователи часто воспринимают такие подписи как письмо от честной компании." },
+        { en: "Official notice", ru: "Официальное уведомление", cat: "Официальный стиль", why: "Придает мошенническому тексту видимость важного системного сообщения." },
+        { en: "Security alert", ru: "Предупреждение безопасности", cat: "Официальный стиль", why: "Имитирует защиту аккаунта, чтобы убедить человека перейти по ссылке." },
+        { en: "Confirm your identity", ru: "Подтвердите личность", cat: "Официальный стиль", why: "Официальный предлог, под которым злоумышленники собирают пароли и личные данные." },
+
+        { en: "Free Trial", ru: "Бесплатный пробный период", cat: "Мелкий шрифт и оплата", why: "Пишут крупно, чтобы пользователь привязал карту, а внизу прячут условия платного списания." },
+        { en: "Auto-renewal", ru: "Автопродление", cat: "Мелкий шрифт и оплата", why: "Указывают мелким шрифтом: через несколько дней после привязки карты со счета автоматически спишется крупная сумма." },
+        { en: "Recurring billing", ru: "Регулярное списание", cat: "Мелкий шрифт и оплата", why: "Означает, что деньги будут списываться регулярно (например, каждую неделю или месяц)." },
+        { en: "Terms of Service / I Agree", ru: "Пользовательское соглашение / Я согласен", cat: "Мелкий шрифт и оплата", why: "Правила специально пишут длинно и запутанно, чтобы человек устал переводить и сразу нажал «Я согласен»." },
+        { en: "Direct transfer only, no refund", ru: "Только прямой перевод, без возврата", cat: "Мелкий шрифт и оплата", why: "Признак поддельного магазина в соцсети: вернуть деньги после прямого перевода нельзя." },
+
+        { en: "steancommunity.com / paypa1.com", ru: "Подмена букв и цифр в ссылке", cat: "Подмена и ошибки", why: "Вместо «m» пишут «rn» или «n», вместо «o» ставят «0», а «l» меняют на «1». При быстром взгляде адрес кажется настоящим." },
+        { en: "Dear Customer", ru: "Уважаемый клиент", cat: "Подмена и ошибки", why: "Безличное обращение вместо имени часто выдает массовую рассылку мошенников." },
+        { en: "Click here for get prize", ru: "Грамматическая ошибка («for get» вместо «to get»)", cat: "Подмена и ошибки", why: "Настоящие крупные компании почти не допускают таких грамматических ошибок и лишних восклицательных знаков." }
+      ];
+
+      const SCAM_SCHEMES = [
+        {
+          title: "1. Фишинг (Phishing)",
+          desc: "Тревожные письма и сообщения («Your account will be suspended», «Unusual login detected») с кнопкой «Verify now», ведущие на поддельную копию сайта."
+        },
+        {
+          title: "2. Игровой обман (Gaming scams)",
+          desc: "Предложения бесплатных скинов, робуксов, кристаллов и Nitro («Claim your free skins», «Free Nitro gift»). Ведут на кражу аккаунта или вирус."
+        },
+        {
+          title: "3. Фальшивые розыгрыши (Fake giveaways)",
+          desc: "Яркие окна «Congratulations! You are our lucky winner!». За обещанный телефон или приз просят оплатить доставку или ввести карту."
+        },
+        {
+          title: "4. Скрытые платные подписки",
+          desc: "Крупно обещают «Free Trial», а мелким шрифтом внизу добавляют «Auto-renewal» или «Recurring billing» с автоматическим списанием денег."
+        },
+        {
+          title: "5. Поддельные интернет-магазины",
+          desc: "Огромные скидки вроде «90% OFF Today Only!» и требование прямого перевода без возврата. После оплаты сайт перестает отвечать."
+        }
+      ];
+
+      /* 10 вопросов интерактивного теста «Обман или правда?» */
+      const QUIZ_QUESTIONS = [
+        {
+          source: "Чат Discord",
+          rawText: "Free Nitro gift! Claim in 10 minutes",
+          highlights: ["Free Nitro gift", "10 minutes"],
+          isScam: true,
+          note: "Сообщение от незнакомого пользователя в игровом чате.",
+          explanation: "Это игровой обман. Мошенники используют приманку «Free Nitro gift» и искусственную срочность («10 minutes»), чтобы ты не успел подумать и перешел на фейковый сайт."
+        },
+        {
+          source: "Адресная строка браузера",
+          rawText: "https://steancommunity.com/login",
+          highlights: ["steancommunity.com"],
+          isScam: true,
+          note: "Страница просит ввести логин и пароль от Steam.",
+          explanation: "Это фишинг с подменой символов в ссылке: вместо буквы «m» в слове steam стоит буква «n» (steancommunity.com вместо steamcommunity.com)."
+        },
+        {
+          source: "Адресная строка браузера",
+          rawText: "https://steamcommunity.com",
+          highlights: ["steamcommunity.com"],
+          isScam: false,
+          note: "Вы сами открыли закладку или ввели адрес вручную.",
+          explanation: "Это безопасный адрес. Все буквы написаны правильно, подмены символов нет, адрес ведет на официальную площадку."
+        },
+        {
+          source: "Письмо от «поддержки»",
+          rawText: "Dear Customer, click here for get access. Urgent! Your account will be suspended",
+          highlights: ["Dear Customer", "for get", "Urgent!"],
+          isScam: true,
+          note: "Письмо пришло на электронную почту.",
+          explanation: "Это фишинг. Здесь сразу три признака обмана: безличное обращение «Dear Customer», грамматическая ошибка («for get» вместо «to get») и запугивание словом «Urgent!»."
+        },
+        {
+          source: "Ссылка из письма «от банка»",
+          rawText: "https://paypa1-security.com/confirm",
+          highlights: ["paypa1"],
+          isScam: true,
+          note: "Просят срочно подтвердить банковскую карту.",
+          explanation: "Это ловушка. В адресе сделана подмена символа: вместо буквы «l» стоит цифра «1» (paypa1 вместо paypal)."
+        },
+        {
+          source: "Всплывающее окно на сайте",
+          rawText: "Congratulations! You are our 1,000,000th visitor! You won a new iPhone! Pay $2 for delivery",
+          highlights: ["1,000,000th visitor", "Pay $2"],
+          isScam: true,
+          note: "Яркий баннер поверх страницы.",
+          explanation: "Это фальшивый розыгрыш. За «выигранный» телефон просят ввести данные карты и оплатить небольшую доставку ($2), чтобы украсть деньги."
+        },
+        {
+          source: "Системное уведомление в приложении",
+          rawText: "Hello, Martin! Your password was updated in account settings. If this was you, no action is needed.",
+          highlights: ["Hello, Martin!", "no action is needed"],
+          isScam: false,
+          note: "Уведомление пришло сразу после того, как вы сами сменили пароль в настройках.",
+          explanation: "Это безопасное уведомление. В тексте есть обращение по имени, грамотный английский, нет паники, угроз блокировкой и просьбы перейти по сторонней ссылке."
+        },
+        {
+          source: "Окно в мобильном приложении",
+          rawText: "Start Free Trial (мелко внизу: $9.99/week auto-renewal)",
+          highlights: ["$9.99/week auto-renewal"],
+          isScam: true,
+          note: "Кнопка просит привязать банковскую карту.",
+          explanation: "Это скрытая платная подписка. Крупно обещают бесплатный период («Free Trial»), но мелким шрифтом указано автопродление со списанием $9.99 каждую неделю."
+        },
+        {
+          source: "Реклама в социальной сети",
+          rawText: "90% OFF Today Only! Original AirPods $15! Direct transfer only, no refund",
+          highlights: ["90% OFF", "$15", "no refund"],
+          isScam: true,
+          note: "Предлагают перевести деньги напрямую на карту продавца.",
+          explanation: "Это поддельный магазин. Нереальная скидка 90%, срочность («Today Only») и требование прямого перевода без возврата («no refund») говорят о мошенничестве."
+        },
+        {
+          source: "Страница официального магазина приложений",
+          rawText: "Monthly plan: $4.99 per month. No automatic charges without your confirmation.",
+          highlights: ["No automatic charges"],
+          isScam: false,
+          note: "Вы проверяете условия перед покупкой на проверенном устройстве.",
+          explanation: "Это безопасные и прозрачные условия. Цена написана прямо, мелкого шрифта со скрытым списанием нет, автоматические платежи без подтверждения отключены."
+        }
+      ];
+
+      /* 5 правил памятки строго по пункту 2.3 проекта */
+      const CHECKLIST_RULES = [
+        {
+          id: "rule-1",
+          title: "1. Не спеши при слове «Urgent»",
+          desc: "Если сообщение пугает фразами «Your account will be suspended» или «Within 24 hours», сделай паузу и проверь все спокойно."
+        },
+        {
+          id: "rule-2",
+          title: "2. Проверяй адрес сайта по буквам",
+          desc: "Внимательно смотри на домен: мошенники меняют «m» на «n» или «rn», «l» на цифру «1», а «o» на цифру «0»."
+        },
+        {
+          id: "rule-3",
+          title: "3. Переводи мелкий шрифт перед вводом карты",
+          desc: "Рядом с крупной надписью «Free Trial» ищи слова «Auto-renewal», «Recurring billing» и «Monthly fee»."
+        },
+        {
+          id: "rule-4",
+          title: "4. Не верь в бесплатные скины и призы",
+          desc: "Предложения «Free Nitro», «Free Robux», «Claim your free skins» и «You won a new iPhone» ведут к краже аккаунта, вирусу или потере денег."
+        },
+        {
+          id: "rule-5",
+          title: "5. Не вводи пароль на сторонних сайтах",
+          desc: "Никогда не входи в Steam, почту или соцсети по ссылкам из чатов и комментариев. Открывай официальный сайт самостоятельно."
+        }
+      ];
+
+      /* Утилита экранирования HTML */
+      function escapeHtml(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      /* 1. Тема (Dark / Light) */
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeLabel = document.getElementById("theme-label");
+      function applyTheme(theme) {
+        document.documentElement.setAttribute("data-theme", theme);
+        themeLabel.textContent = theme === "dark" ? "Светлая тема" : "Темная тема";
+        try {
+          localStorage.setItem("stopscam_theme", theme);
+        } catch (e) {}
+      }
+      try {
+        const savedTheme = localStorage.getItem("stopscam_theme");
+        if (savedTheme === "light" || savedTheme === "dark") {
+          applyTheme(savedTheme);
+        }
+      } catch (e) {}
+
+      themeBtn.addEventListener("click", function () {
+        const current = document.documentElement.getAttribute("data-theme") || "dark";
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+
+      /* 2. Адаптивная навигация с ResizeObserver и popover */
+      const headerEl = document.getElementById("site-header");
+      const headerInner = document.getElementById("header-inner");
+      const menuBtn = document.getElementById("menu-button");
+      const siteMenu = document.getElementById("site-menu");
+      const supportsPopover = Object.hasOwn(HTMLElement.prototype, "popover");
+
+      if (!supportsPopover) {
+        siteMenu.removeAttribute("popover");
+        menuBtn.addEventListener("click", function () {
+          const isOpen = siteMenu.classList.toggle("fallback-open");
+          menuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      } else {
+        siteMenu.addEventListener("toggle", function (event) {
+          menuBtn.setAttribute("aria-expanded", String(event.newState === "open"));
+        });
+      }
+
+      siteMenu.querySelectorAll("a").forEach(function (link) {
+        link.addEventListener("click", function () {
+          if (!headerEl.classList.contains("is-wide")) {
+            if (supportsPopover && siteMenu.matches(":popover-open")) {
+              siteMenu.hidePopover();
+            } else {
+              siteMenu.classList.remove("fallback-open");
+              menuBtn.setAttribute("aria-expanded", "false");
+            }
+          }
+        });
+      });
+
+      function updateNavLayout() {
+        const wasOpen = supportsPopover && siteMenu.hasAttribute("popover") && siteMenu.matches(":popover-open");
+        headerEl.classList.add("is-measuring", "is-wide");
+        siteMenu.removeAttribute("popover");
+
+        const wide = headerInner.scrollWidth <= headerInner.clientWidth;
+        if (!wide) {
+          headerEl.classList.remove("is-wide");
+          if (supportsPopover) {
+            siteMenu.setAttribute("popover", "auto");
+            if (wasOpen) {
+              try {
+                siteMenu.showPopover();
+              } catch (e) {}
+            }
+          }
+        } else {
+          siteMenu.classList.remove("fallback-open");
+          menuBtn.setAttribute("aria-expanded", "false");
+        }
+
+        requestAnimationFrame(function () {
+          headerEl.classList.remove("is-measuring");
+        });
+      }
+
+      if (typeof ResizeObserver !== "undefined") {
+        const navObserver = new ResizeObserver(updateNavLayout);
+        navObserver.observe(headerEl);
+        navObserver.observe(siteMenu);
+      }
+      updateNavLayout();
+
+      /* Подсветка активного раздела в меню при прокрутке */
+      const navLinks = Array.from(siteMenu.querySelectorAll("a"));
+      const sections = navLinks.map(function (a) {
+        return document.querySelector(a.getAttribute("href"));
+      }).filter(Boolean);
+
+      if (typeof IntersectionObserver !== "undefined") {
+        const spyObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              const id = "#" + entry.target.id;
+              navLinks.forEach(function (link) {
+                if (link.getAttribute("href") === id) {
+                  link.setAttribute("aria-current", "location");
+                } else {
+                  link.removeAttribute("aria-current");
+                }
+              });
+            }
+          });
+        }, { rootMargin: "-35% 0px -55% 0px" });
+
+        sections.forEach(function (sec) { spyObserver.observe(sec); });
+
+        /* Плавное появление карточек */
+        const revealObserver = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.08 });
+
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          revealObserver.observe(el);
+        });
+      } else {
+        document.querySelectorAll(".reveal").forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      }
+
+      /* 3. Раздел 1A: Графики опроса 30 учеников */
+      const surveyGrid = document.getElementById("survey-grid");
+
+      function createDonutChart(q) {
+        const card = document.createElement("article");
+        card.className = "card survey-card reveal is-visible";
+
+        const radius = 50;
+        const circumference = 2 * Math.PI * radius;
+        let offset = 0;
+
+        let circlesSvg = "";
+        q.items.forEach(function (item, idx) {
+          const segLen = (item.pct / 100) * circumference;
+          const gap = 2.5;
+          const dashLen = Math.max(0, segLen - gap);
+          circlesSvg +=
+            '<circle class="donut-segment" data-idx="' + idx + '" cx="70" cy="70" r="' + radius + '" ' +
+            'fill="none" stroke="' + item.color + '" stroke-width="20" ' +
+            'stroke-dasharray="' + dashLen.toFixed(2) + " " + circumference.toFixed(2) + '" ' +
+            'stroke-dashoffset="' + (-offset).toFixed(2) + '" ' +
+            'transform="rotate(-90 70 70)"></circle>';
+          offset += segLen;
+        });
+
+        let legendHtml = "";
+        q.items.forEach(function (item, idx) {
+          legendHtml +=
+            '<li>' +
+              '<button type="button" class="legend-btn" data-idx="' + idx + '">' +
+                '<span class="legend-dot" style="background:' + item.color + ';" aria-hidden="true"></span>' +
+                '<span>' + escapeHtml(item.label) + '</span>' +
+                '<span class="legend-val">' + item.pct + '% (' + item.count + ')</span>' +
+              '</button>' +
+            '</li>';
+        });
+
+        card.innerHTML =
+          '<div>' +
+            '<h4 class="survey-q">' + escapeHtml(q.title) + '</h4>' +
+            '<div class="survey-meta">' + escapeHtml(q.meta) + '</div>' +
+          '</div>' +
+          '<div class="donut-wrap">' +
+            '<svg class="donut-svg" viewBox="0 0 140 140" role="img" aria-label="' + escapeHtml(q.title) + '">' +
+              circlesSvg +
+              '<text x="70" y="68" class="donut-center-num">30</text>' +
+              '<text x="70" y="83" class="donut-center-sub">учеников</text>' +
+            '</svg>' +
+            '<ul class="legend-list">' + legendHtml + '</ul>' +
+          '</div>';
+
+        const segments = card.querySelectorAll(".donut-segment");
+        const buttons = card.querySelectorAll(".legend-btn");
+        const centerNum = card.querySelector(".donut-center-num");
+        const centerSub = card.querySelector(".donut-center-sub");
+
+        function highlight(activeIdx) {
+          segments.forEach(function (seg, i) {
+            seg.classList.toggle("is-dimmed", activeIdx !== null && i !== activeIdx);
+          });
+          buttons.forEach(function (btn, i) {
+            btn.classList.toggle("is-active", activeIdx === i);
+          });
+          if (activeIdx === null) {
+            centerNum.textContent = "30";
+            centerSub.textContent = "учеников";
+          } else {
+            centerNum.textContent = q.items[activeIdx].pct + "%";
+            centerSub.textContent = q.items[activeIdx].count + " чел.";
+          }
+        }
+
+        segments.forEach(function (seg) {
+          const idx = Number(seg.getAttribute("data-idx"));
+          seg.addEventListener("mouseenter", function () { highlight(idx); });
+          seg.addEventListener("mouseleave", function () { highlight(null); });
+          seg.addEventListener("click", function () {
+            const isSame = buttons[idx].classList.contains("is-active");
+            highlight(isSame ? null : idx);
+          });
+        });
+
+        buttons.forEach(function (btn) {
+          const idx = Number(btn.getAttribute("data-idx"));
+          btn.addEventListener("mouseenter", function () { highlight(idx); });
+          btn.addEventListener("mouseleave", function () { highlight(null); });
+          btn.addEventListener("click", function () {
+            const isSame = btn.classList.contains("is-active");
+            highlight(isSame ? null : idx);
+          });
+        });
+
+        return card;
+      }
+
+      function createBarsCard(q) {
+        const card = document.createElement("article");
+        card.className = "card survey-card survey-card-wide reveal is-visible";
+
+        let barsHtml = "";
+        q.items.forEach(function (item) {
+          barsHtml +=
+            '<div style="display:grid; gap:0.35rem;">' +
+              '<div class="bar-row-head">' +
+                '<span>' + escapeHtml(item.label) + '</span>' +
+                '<span class="bar-row-stat">' + item.pct + '% (' + item.count + ' чел.)</span>' +
+              '</div>' +
+              '<div class="bar-track" aria-hidden="true">' +
+                '<div class="bar-fill" style="width:' + item.pct + '%; background:' + item.color + ';"></div>' +
+              '</div>' +
+            '</div>';
+        });
+
+        card.innerHTML =
+          '<div>' +
+            '<h4 class="survey-q">' + escapeHtml(q.title) + '</h4>' +
+            '<div class="survey-meta">' + escapeHtml(q.meta) + '</div>' +
+          '</div>' +
+          '<div class="bar-chart">' + barsHtml + '</div>';
+
+        return card;
+      }
+
+      SURVEY_DATA.forEach(function (q) {
+        surveyGrid.appendChild(q.type === "donut" ? createDonutChart(q) : createBarsCard(q));
+      });
+
+      /* 4. Раздел 1B: График и таблица 28 примеров */
+      const examplesChart = document.getElementById("examples-chart");
+      const examplesFilters = document.getElementById("examples-filters");
+      const examplesTbody = document.getElementById("examples-tbody");
+      const examplesCaption = document.getElementById("examples-caption");
+      let activeExampleCategory = "Все";
+
+      function getCatMeta(typeName) {
+        return EXAMPLE_CATEGORIES.find(function (c) { return c.key === typeName; }) || EXAMPLE_CATEGORIES[0];
+      }
+
+      function renderExamplesSection() {
+        /* График распределения 28 примеров */
+        examplesChart.innerHTML = "";
+        EXAMPLE_CATEGORIES.forEach(function (cat) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "bar-row-btn";
+          btn.setAttribute("aria-pressed", String(activeExampleCategory === cat.key));
+          btn.innerHTML =
+            '<div class="bar-row-head">' +
+              '<span>' + escapeHtml(cat.chartLabel) + '</span>' +
+              '<span class="bar-row-stat">' + cat.pct + '% (' + cat.count + ' прим.)</span>' +
+            '</div>' +
+            '<div class="bar-track" aria-hidden="true">' +
+              '<div class="bar-fill" style="width:' + Math.min(100, cat.pct * 2.5) + '%; background:' + cat.color + ';"></div>' +
+            '</div>';
+          btn.addEventListener("click", function () {
+            activeExampleCategory = activeExampleCategory === cat.key ? "Все" : cat.key;
+            renderExamplesSection();
+          });
+          examplesChart.appendChild(btn);
+        });
+
+        /* Кнопки-фильтры */
+        examplesFilters.innerHTML = "";
+        const allBtn = document.createElement("button");
+        allBtn.type = "button";
+        allBtn.className = "chip";
+        allBtn.textContent = "Все (28)";
+        allBtn.setAttribute("aria-pressed", String(activeExampleCategory === "Все"));
+        allBtn.addEventListener("click", function () {
+          activeExampleCategory = "Все";
+          renderExamplesSection();
+        });
+        examplesFilters.appendChild(allBtn);
+
+        EXAMPLE_CATEGORIES.forEach(function (cat) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip";
+          chip.textContent = cat.key + " (" + cat.count + ")";
+          chip.setAttribute("aria-pressed", String(activeExampleCategory === cat.key));
+          chip.addEventListener("click", function () {
+            activeExampleCategory = activeExampleCategory === cat.key ? "Все" : cat.key;
+            renderExamplesSection();
+          });
+          examplesFilters.appendChild(chip);
+        });
+
+        /* Таблица */
+        const filtered = activeExampleCategory === "Все"
+          ? EXAMPLES_28
+          : EXAMPLES_28.filter(function (row) { return row.type === activeExampleCategory; });
+
+        examplesCaption.textContent = activeExampleCategory === "Все"
+          ? "Все разобранные примеры обмана на английском языке (28 из 28)"
+          : "Фильтр: " + activeExampleCategory + " (" + filtered.length + " из 28)";
+
+        examplesTbody.innerHTML = filtered.map(function (row) {
+          const meta = getCatMeta(row.type);
+          return (
+            '<tr>' +
+              '<td><strong>' + row.num + '.</strong> ' + escapeHtml(row.source) + '</td>' +
+              '<td><span class="code-snippet" lang="en">' + escapeHtml(row.en) + '</span></td>' +
+              '<td>' + escapeHtml(row.ru) + '</td>' +
+              '<td><span class="badge ' + meta.badgeClass + '">' + escapeHtml(row.type) + '</span></td>' +
+            '</tr>'
+          );
+        }).join("");
+      }
+      renderExamplesSection();
+
+      /* 5. Раздел 2: Словарь опасных фраз и 5 схем */
+      const dictSearchInput = document.getElementById("phrase-search");
+      const dictStatus = document.getElementById("dict-status");
+      const dictFilters = document.getElementById("dict-filters");
+      const dictGrid = document.getElementById("dict-grid");
+      const schemesGrid = document.getElementById("schemes-grid");
+
+      const DICT_CATEGORIES = [
+        "Все",
+        "Срочность и страх",
+        "Слова-приманки",
+        "Официальный стиль",
+        "Мелкий шрифт и оплата",
+        "Подмена и ошибки"
+      ];
+      let activeDictCategory = "Все";
+
+      function renderDictionary() {
+        dictFilters.innerHTML = "";
+        DICT_CATEGORIES.forEach(function (cat) {
+          const chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "chip";
+          chip.textContent = cat;
+          chip.setAttribute("aria-pressed", String(activeDictCategory === cat));
+          chip.addEventListener("click", function () {
+            activeDictCategory = cat;
+            renderDictionary();
+          });
+          dictFilters.appendChild(chip);
+        });
+
+        const query = dictSearchInput.value.trim().toLowerCase();
+        const items = DICTIONARY_ITEMS.filter(function (item) {
+          const matchCat = activeDictCategory === "Все" || item.cat === activeDictCategory;
+          if (!matchCat) return false;
+          if (!query) return true;
+          return (
+            item.en.toLowerCase().includes(query) ||
+            item.ru.toLowerCase().includes(query) ||
+            item.why.toLowerCase().includes(query)
+          );
+        });
+
+        dictStatus.textContent = "Показано фраз: " + items.length + " из " + DICTIONARY_ITEMS.length;
+
+        if (items.length === 0) {
+          dictGrid.innerHTML =
+            '<div class="card" style="grid-column: 1 / -1;">' +
+              '<strong>Ничего не найдено.</strong> Попробуйте изменить запрос или сбросить фильтр категории.' +
+            '</div>';
+          return;
+        }
+
+        dictGrid.innerHTML = items.map(function (item) {
+          return (
+            '<article class="card dict-card">' +
+              '<div class="survey-meta">' + escapeHtml(item.cat) + '</div>' +
+              '<div class="dict-phrase" lang="en">' + escapeHtml(item.en) + '</div>' +
+              '<div class="dict-trans">' + escapeHtml(item.ru) + '</div>' +
+              '<p class="dict-why">' + escapeHtml(item.why) + '</p>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      dictSearchInput.addEventListener("input", renderDictionary);
+      renderDictionary();
+
+      schemesGrid.innerHTML = SCAM_SCHEMES.map(function (s) {
+        return (
+          '<article class="card scheme-card reveal is-visible">' +
+            '<h4>' + escapeHtml(s.title) + '</h4>' +
+            '<p>' + escapeHtml(s.desc) + '</p>' +
+          '</article>'
+        );
+      }).join("");
+
+      /* 6. Раздел 3: Интерактивный тест «Обман или правда?» */
+      const quizContainer = document.getElementById("quiz-container");
+      let quizIndex = 0;
+      let quizScore = 0;
+      let quizAnswered = false;
+      let quizHistory = [];
+
+      function highlightPhrases(text, phrases) {
+        let result = escapeHtml(text);
+        phrases.forEach(function (ph) {
+          const safePh = escapeHtml(ph);
+          const re = new RegExp(safePh.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
+          result = result.replace(re, "<mark>" + safePh + "</mark>");
+        });
+        return result;
+      }
+
+      function renderQuiz() {
+        if (quizIndex >= QUIZ_QUESTIONS.length) {
+          let verdictText = "Стоит повторить словарь опасных фраз и пройти тест еще раз.";
+          if (quizScore >= 9) {
+            verdictText = "Отличный результат! Ты уверенно замечаешь английские уловки мошенников.";
+          } else if (quizScore >= 6) {
+            verdictText = "Хороший результат, но будь внимательнее к мелким деталям и подменам букв.";
+          }
+
+          const summaryItems = quizHistory.map(function (h, i) {
+            const icon = h.correct ? "Верно" : "Ошибка";
+            const badge = h.correct ? "badge-giveaway" : "badge-phish";
+            return (
+              '<li class="quiz-summary-item">' +
+                '<div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:center; margin-bottom:0.25rem;">' +
+                  '<strong>' + (i + 1) + '. ' + escapeHtml(h.source) + '</strong>' +
+                  '<span class="badge ' + badge + '">' + icon + '</span>' +
+                '</div>' +
+                '<div class="code-snippet" lang="en">' + escapeHtml(h.rawText) + '</div>' +
+              '</li>'
+            );
+          }).join("");
+
+          quizContainer.innerHTML =
+            '<h3 style="margin-top:0;">Тест завершен!</h3>' +
+            '<div class="stat-value" style="margin-bottom:0.5rem;">' + quizScore + ' из ' + QUIZ_QUESTIONS.length + '</div>' +
+            '<p style="color:var(--text-secondary); margin-top:0;">' + escapeHtml(verdictText) + '</p>' +
+            '<ul class="quiz-summary-list">' + summaryItems + '</ul>' +
+            '<button type="button" class="btn btn-primary" id="quiz-restart">Пройти тест заново</button>';
+
+          document.getElementById("quiz-restart").addEventListener("click", function () {
+            quizIndex = 0;
+            quizScore = 0;
+            quizAnswered = false;
+            quizHistory = [];
+            renderQuiz();
+          });
+          return;
+        }
+
+        const q = QUIZ_QUESTIONS[quizIndex];
+        const pct = Math.round(((quizIndex + (quizAnswered ? 1 : 0)) / QUIZ_QUESTIONS.length) * 100);
+        const displayText = quizAnswered
+          ? highlightPhrases(q.rawText, q.highlights)
+          : escapeHtml(q.rawText);
+
+        quizContainer.innerHTML =
+          '<div class="quiz-topbar">' +
+            '<span>Вопрос ' + (quizIndex + 1) + ' из ' + QUIZ_QUESTIONS.length + '</span>' +
+            '<span>Правильных ответов: ' + quizScore + '</span>' +
+          '</div>' +
+          '<div class="progress-track" aria-hidden="true">' +
+            '<div class="progress-fill" style="width:' + pct + '%;"></div>' +
+          '</div>' +
+          '<div class="mock-window">' +
+            '<div class="mock-bar">' +
+              '<span class="mock-dots" aria-hidden="true"><span></span><span></span><span></span></span>' +
+              '<span>' + escapeHtml(q.source) + '</span>' +
+            '</div>' +
+            '<div class="mock-body">' +
+              '<div class="mock-en" lang="en">' + displayText + '</div>' +
+              '<div class="mock-note">' + escapeHtml(q.note) + '</div>' +
+            '</div>' +
+          '</div>' +
+          '<div class="quiz-actions">' +
+            '<button type="button" class="quiz-option opt-scam" id="btn-scam"' + (quizAnswered ? " disabled" : "") + '>Ловушка (обман)</button>' +
+            '<button type="button" class="quiz-option opt-safe" id="btn-safe"' + (quizAnswered ? " disabled" : "") + '>Безопасно (правда)</button>' +
+          '</div>' +
+          '<div id="quiz-feedback-slot" aria-live="polite"></div>';
+
+        if (!quizAnswered) {
+          document.getElementById("btn-scam").addEventListener("click", function () { submitQuizAnswer(true); });
+          document.getElementById("btn-safe").addEventListener("click", function () { submitQuizAnswer(false); });
+        }
+      }
+
+      function submitQuizAnswer(userPickedScam) {
+        if (quizAnswered) return;
+        const q = QUIZ_QUESTIONS[quizIndex];
+        const isCorrect = userPickedScam === q.isScam;
+        if (isCorrect) quizScore += 1;
+        quizAnswered = true;
+        quizHistory.push({
+          source: q.source,
+          rawText: q.rawText,
+          correct: isCorrect
+        });
+
+        renderQuiz();
+
+        const slot = document.getElementById("quiz-feedback-slot");
+        const nextLabel = quizIndex + 1 === QUIZ_QUESTIONS.length ? "Показать результат" : "Следующий вопрос";
+        slot.innerHTML =
+          '<div class="quiz-feedback ' + (isCorrect ? "is-correct" : "is-wrong") + '">' +
+            '<div class="quiz-feedback-title">' +
+              (isCorrect ? "Верно! " : "Осторожно, ошибка! ") +
+              (q.isScam ? "(Это ловушка)" : "(Это безопасно)") +
+            '</div>' +
+            '<p style="margin:0;">' + escapeHtml(q.explanation) + '</p>' +
+          '</div>' +
+          '<div class="quiz-next-wrap">' +
+            '<button type="button" class="btn btn-primary" id="quiz-next">' + nextLabel + '</button>' +
+          '</div>';
+
+        document.getElementById("quiz-next").addEventListener("click", function () {
+          quizIndex += 1;
+          quizAnswered = false;
+          renderQuiz();
+        });
+      }
+
+      renderQuiz();
+
+      /* 7. Раздел 4: Памятка (чек-лист из 5 правил) */
+      const checklistItemsEl = document.getElementById("checklist-items");
+      const checklistCounterEl = document.getElementById("checklist-counter");
+      const checklistProgressEl = document.getElementById("checklist-progress");
+      const copyBtn = document.getElementById("copy-checklist");
+      const printBtn = document.getElementById("print-checklist");
+      const copyStatus = document.getElementById("copy-status");
+
+      let checkedState = {};
+      try {
+        const raw = localStorage.getItem("stopscam_checklist");
+        if (raw) checkedState = JSON.parse(raw) || {};
+      } catch (e) {}
+
+      function updateChecklistProgress() {
+        const doneCount = CHECKLIST_RULES.filter(function (r) { return Boolean(checkedState[r.id]); }).length;
+        checklistCounterEl.textContent = "Отмечено правил: " + doneCount + " из " + CHECKLIST_RULES.length;
+        checklistProgressEl.style.width = Math.round((doneCount / CHECKLIST_RULES.length) * 100) + "%";
+      }
+
+      CHECKLIST_RULES.forEach(function (rule) {
+        const card = document.createElement("div");
+        card.className = "check-card";
+
+        const label = document.createElement("label");
+        label.className = "check-label";
+        label.setAttribute("for", rule.id);
+
+        const input = document.createElement("input");
+        input.type = "checkbox";
+        input.id = rule.id;
+        input.className = "checkbox-custom";
+        input.checked = Boolean(checkedState[rule.id]);
+
+        const textWrap = document.createElement("span");
+        textWrap.className = "check-text";
+        textWrap.innerHTML =
+          '<span class="check-title">' + escapeHtml(rule.title) + '</span>' +
+          '<span class="check-desc">' + escapeHtml(rule.desc) + '</span>';
+
+        input.addEventListener("change", function () {
+          checkedState[rule.id] = input.checked;
+          try {
+            localStorage.setItem("stopscam_checklist", JSON.stringify(checkedState));
+          } catch (e) {}
+          updateChecklistProgress();
+        });
+
+        label.appendChild(input);
+        label.appendChild(textWrap);
+        card.appendChild(label);
+        checklistItemsEl.appendChild(card);
+      });
+      updateChecklistProgress();
+
+      printBtn.addEventListener("click", function () {
+        window.print();
+      });
+
+      copyBtn.addEventListener("click", function () {
+        const plainText = [
+          "StopScam English: Памятка по безопасности в сети",
+          ""
+        ].concat(CHECKLIST_RULES.map(function (r) {
+          return r.title + " (" + r.desc + ")";
+        })).join("\n");
+
+        function showCopied() {
+          copyStatus.textContent = "Памятка скопирована!";
+          setTimeout(function () { copyStatus.textContent = ""; }, 3000);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(plainText).then(showCopied).catch(function () {
+            fallbackCopy(plainText, showCopied);
+          });
+        } else {
+          fallbackCopy(plainText, showCopied);
+        }
+      });
+
+      function fallbackCopy(text, onSuccess) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand("copy");
+          onSuccess();
+        } catch (e) {
+          copyStatus.textContent = "Не удалось скопировать автоматически.";
+        }
+        document.body.removeChild(ta);
+      }
+    })();
+  </script>
+</body>
+</html>
