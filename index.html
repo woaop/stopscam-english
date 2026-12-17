@@ -963,6 +963,14 @@
       font-weight: 700;
     }
 
+    .mock-ru {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      line-height: 1.4;
+      color: var(--text-secondary);
+      opacity: 0.7;
+    }
+
     .mock-note {
       margin-top: 0.65rem;
       font-size: 0.88rem;
@@ -1686,6 +1694,7 @@
         {
           source: "Чат Discord",
           rawText: "Free Nitro gift! Claim in 10 minutes",
+          translation: "Бесплатный подарок Nitro! Забери за 10 минут",
           highlights: ["Free Nitro gift", "10 minutes"],
           isScam: true,
           note: "Сообщение от незнакомого пользователя в игровом чате.",
@@ -1694,6 +1703,7 @@
         {
           source: "Адресная строка браузера",
           rawText: "https://steancommunity.com/login",
+          translation: "Вход на сайт steancommunity.com",
           highlights: ["steancommunity.com"],
           isScam: true,
           note: "Страница просит ввести логин и пароль от Steam.",
@@ -1702,6 +1712,7 @@
         {
           source: "Адресная строка браузера",
           rawText: "https://steamcommunity.com",
+          translation: "Официальный сайт steamcommunity.com",
           highlights: ["steamcommunity.com"],
           isScam: false,
           note: "Вы сами открыли закладку или ввели адрес вручную.",
@@ -1710,6 +1721,7 @@
         {
           source: "Письмо от «поддержки»",
           rawText: "Dear Customer, click here for get access. Urgent! Your account will be suspended",
+          translation: "Уважаемый клиент, нажмите здесь для получить доступ. Срочно! Ваш аккаунт будет заблокирован",
           highlights: ["Dear Customer", "for get", "Urgent!"],
           isScam: true,
           note: "Письмо пришло на электронную почту.",
@@ -1718,6 +1730,7 @@
         {
           source: "Ссылка из письма «от банка»",
           rawText: "https://paypa1-security.com/confirm",
+          translation: "Подтверждение на сайте paypa1-security.com",
           highlights: ["paypa1"],
           isScam: true,
           note: "Просят срочно подтвердить банковскую карту.",
@@ -1726,6 +1739,7 @@
         {
           source: "Всплывающее окно на сайте",
           rawText: "Congratulations! You are our 1,000,000th visitor! You won a new iPhone! Pay $2 for delivery",
+          translation: "Поздравляем! Вы наш миллионный посетитель! Вы выиграли телефон! Оплатите 2 доллара за доставку",
           highlights: ["1,000,000th visitor", "Pay $2"],
           isScam: true,
           note: "Яркий баннер поверх страницы.",
@@ -1734,6 +1748,7 @@
         {
           source: "Системное уведомление в приложении",
           rawText: "Hello, Martin! Your password was updated in account settings. If this was you, no action is needed.",
+          translation: "Привет, Мартин! Ваш пароль обновлен в настройках аккаунта. Если это были вы, никаких действий не требуется.",
           highlights: ["Hello, Martin!", "no action is needed"],
           isScam: false,
           note: "Уведомление пришло сразу после того, как вы сами сменили пароль в настройках.",
@@ -1742,6 +1757,7 @@
         {
           source: "Окно в мобильном приложении",
           rawText: "Start Free Trial (мелко внизу: $9.99/week auto-renewal)",
+          translation: "Начни бесплатно (мелко внизу: автосписание 9.99$ в неделю)",
           highlights: ["$9.99/week auto-renewal"],
           isScam: true,
           note: "Кнопка просит привязать банковскую карту.",
@@ -1750,6 +1766,7 @@
         {
           source: "Реклама в социальной сети",
           rawText: "90% OFF Today Only! Original AirPods $15! Direct transfer only, no refund",
+          translation: "Скидка 90% только сегодня! Оригинальные наушники за 15$! Только прямой перевод, без возврата",
           highlights: ["90% OFF", "$15", "no refund"],
           isScam: true,
           note: "Предлагают перевести деньги напрямую на карту продавца.",
@@ -1758,6 +1775,7 @@
         {
           source: "Страница официального магазина приложений",
           rawText: "Monthly plan: $4.99 per month. No automatic charges without your confirmation.",
+          translation: "Месячный тариф: 4.99$ в месяц. Без автоматических списаний без вашего подтверждения.",
           highlights: ["No automatic charges"],
           isScam: false,
           note: "Вы проверяете условия перед покупкой на проверенном устройстве.",
@@ -2299,6 +2317,7 @@
             '</div>' +
             '<div class="mock-body">' +
               '<div class="mock-en" lang="en">' + displayText + '</div>' +
+              '<div class="mock-ru">' + escapeHtml(q.translation) + '</div>' +
               '<div class="mock-note">' + escapeHtml(q.note) + '</div>' +
             '</div>' +
           '</div>' +
